@@ -1,0 +1,82 @@
+/* Hallmark · v2.0.0 · theme: AutoArchives (by request) · genre: modern-minimal · job: check vehicle, action in hero and beside price · stamp: 2026-12-06T00:00:00Z */
+/* critique: tokens established; transitions explicit; emoji removed; copy polished; layout constraints fixed */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+/* Sizes */
+.sm {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-xs);
+  height: 20px;
+}
+
+.md {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
+  height: 28px;
+}
+
+/* Variants */
+.verified {
+  background: var(--color-verified-bg);
+  color: var(--color-verified-text);
+  border: 1px solid var(--color-verified-border);
+}
+
+.flag {
+  background: var(--color-flag-bg);
+  color: var(--color-flag-text);
+  border: 1px solid var(--color-flag-border);
+}
+
+.pending {
+  background: var(--color-pending-bg);
+  color: var(--color-pending-text);
+  border: 1px solid var(--color-pending-border);
+}
+
+.info {
+  background: var(--color-flag-info-bg);
+  color: var(--color-info);
+  border: 1px solid var(--color-flag-info-border);
+}
+
+.success {
+  background: var(--color-verified-bg);
+  color: var(--color-verified-text);
+  border: 1px solid var(--color-verified-border);
+}
+
+.warning {
+  background: var(--color-flag-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid var(--color-flag-warning-border);
+}
+
+.neutral {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.withDot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.sm.withDot::before {
+  width: 5px;
+  height: 5px;
+}

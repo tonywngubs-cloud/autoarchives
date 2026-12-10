@@ -1,0 +1,17 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo "🔍 Running pre-commit checks..."
+
+# Lint staged files
+npx lint-staged
+
+# TypeScript type checking
+echo "🔍 Type checking..."
+pnpm typecheck
+
+# Secrets detection
+echo "🔒 Scanning for secrets..."
+npx trufflehog git file://. --since-commit HEAD~1 --fail --no-verification
+
+echo "✅ Pre-commit checks passed"

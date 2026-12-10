@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0A0A0A">
+    <meta name="description" content="Know the story behind the vehicle. Check a VIN or number plate with AutoArchives, built for Botswana and SADC.">
+    <title>AutoArchives — Know the story behind the vehicle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#0A0A0A",
+              panel: "#111111",
+              "panel-raised": "#161616",
+              line: "#262626",
+              gold: "#D4A940",
+              cream: "#F5EFE6",
+              muted: "#A8A29E"
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/CustomEase.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="mainNav">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="AutoArchives home">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-monogram">
+              <span class="monogram-a monogram-a-first">A</span>
+              <span class="monogram-a monogram-a-second">A</span>
+            </span>
+          </span>
+          <span class="brand-lockup">
+            <span class="brand-name"><span class="brand-auto">Auto</span><span class="brand-archives">Archives</span></span>
+            <span class="brand-descriptor">VEHICLE INTELLIGENCE</span>
+          </span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a class="nav-pill nav-pill-outline" href="#about">About Us</a>
+          <a class="nav-pill nav-pill-outline" href="/owner">My Vehicles</a>
+          <a class="nav-pill nav-pill-gold" href="#check">Check a vehicle</a>
+          <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" id="mobileMenuBtn">
+            <span></span><span></span>
+          </button>
+          
+        </nav>
+      </div>
+      <nav class="mobile-menu" id="mobileMenu" aria-label="More navigation" hidden>
+        <a href="#about">About AutoArchives <span>01</span></a>
+        <a href="#services">Vehicle intelligence <span>02</span></a>
+        <a href="#mission">Our mission <span>03</span></a>
+        <a href="#process">Our process <span>04</span></a>
+        <a href="#contact">Get in touch <span>05</span></a>
+      </nav>
+    </header>
+
+    <div class="page-frame">
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="heroTitle">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
+
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="hero-kicker hero-enter">
+              <span class="status-dot"></span>
+              Botswana &amp; SADC <span class="kicker-divider">/</span> Verified reports
+            </p>
+            <h1 class="hero-title hero-enter" id="heroTitle">
+              Check Any<br>
+              <span class="hero-title-line">Vehicle’s <em>History.</em></span>
+            </h1>
+            <p class="hero-description hero-enter">
+              Know the story behind the vehicle. Enter a VIN or number plate for a clear, verified report—without creating an account.
+            </p>
+
+            <div class="trust-pills hero-enter" id="heroPills" aria-label="Platform features">
+              <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 2.7 2.7 6.3-6.3"/></svg>Immutable ledger</span>
+              <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m8 1.8 1.7 4.1 4.3.4-3.3 2.8 1 4.2L8 11.1l-3.7 2.2 1-4.2L2 6.3l4.3-.4L8 1.8Z"/></svg>AI-powered</span>
+              <span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.1"/><path d="M1.9 8h12.2M8 1.9c1.6 1.7 2.4 3.7 2.4 6.1S9.6 12.4 8 14.1C6.4 12.4 5.6 10.4 5.6 8S6.4 3.6 8 1.9Z"/></svg>Botswana &amp; SADC</span>
+            </div>
+
+            <form class="lookup-form" id="check" novalidate>
+              <label class="sr-only" for="vinInput">Vehicle identification number or number plate</label>
+              <div class="lookup-controls" id="lookupControls">
+                <input
+                  class="vin-input"
+                  id="vinInput"
+                  name="vehicle"
+                  type="text"
+                  placeholder="Enter VIN (e.g. 1HGCM82633A004352) or number plate"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  aria-describedby="lookupNote"
+                  required
+                >
+                <button class="button button-gold lookup-button" id="checkBtn" type="submit" hidden>
+                  <span>Find vehicle</span>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5"/></svg>
+                </button>
+              </div>
+              <div class="lookup-status" id="lookupStatus" role="status" aria-live="polite" hidden>
+                <div class="scan-track"><span class="scan-progress" id="progressBar"></span></div>
+                <p id="scanText">Checking records...</p>
+              </div>
+              <div class="lookup-ready" id="lookupReady" hidden>
+                <p class="ready-copy" id="reportFoundText"></p>
+                <button class="button button-gold pay-button" id="payBtn" type="button">
+                  <span>Pay P49 to Get Report</span>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5"/></svg>
+                </button>
+                <button class="reset-button" id="resetBtn" type="button">Check another vehicle</button>
+              </div>
+              <p class="payment-note" id="lookupNote">
+                <span class="lock-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.3"/><path d="M5.2 7V4.8a2.8 2.8 0 0 1 5.6 0V7"/></svg>
+                </span>
+                Orange Money, MyZaka or card <span class="note-separator">·</span> No subscription
+              </p>
+              <p class="preview-note">Interactive preview — lookup and payment are not connected.</p>
+            </form>
+          </div>
+
+          <div class="social-rail" aria-label="Social channels">
+            <button type="button" disabled aria-label="Facebook profile coming soon">f</button>
+            <button type="button" disabled aria-label="X profile coming soon">X</button>
+            <button type="button" disabled aria-label="Instagram profile coming soon">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="4"/><circle cx="10" cy="10" r="3.3"/><circle class="icon-fill" cx="14.8" cy="5.4" r=".9"/></svg>
+            </button>
+            <button type="button" disabled aria-label="Video channel coming soon">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.2 4.5 8.2 5.5-8.2 5.5V4.5Z"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="section metrics-section" id="metrics" aria-labelledby="metricsTitle">
+        <div class="section-wrap">
+          <div class="section-heading reveal">
+            <p class="section-label">Key metrics</p>
+            <h2 id="metricsTitle">Trusted across <em>SADC.</em></h2>
+          </div>
+          <p class="proof-note reveal">Sample metrics — replace with verified operating data before publication.</p>
+          <div class="metrics-grid reveal-grid" id="statsGrid">
+            <article class="metric-card">
+              <p class="metric-value"><span data-count="99" data-suffix="%">0</span></p>
+              <h3>Fraud reduction</h3>
+              <p>Designed to make vehicle checks more transparent.</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-value"><span data-count="50000" data-suffix="+">0</span></p>
+              <h3>Reports issued</h3>
+              <p>History made easier to understand, one check at a time.</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-value"><span data-count="12" data-suffix="">0</span></p>
+              <h3>SADC countries</h3>
+              <p>Built around the realities of cross-border vehicles.</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-value"><span data-count="2" data-suffix=" min">0</span></p>
+              <h3>Report delivery</h3>
+              <p>A clear next step, without a lengthy wait.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about-section" id="about" aria-labelledby="aboutTitle">
+        <div class="section-wrap about-layout">
+          <div class="about-heading reveal">
+            <p class="section-label">About AutoArchives</p>
+            <h2 id="aboutTitle">Vehicle history, seen through a <em>local lens.</em></h2>
+          </div>
+          <div class="about-story reveal">
+            <p class="about-lead">A vehicle’s story shouldn’t stop at the border—or disappear between owners.</p>
+            <p>AutoArchives is being built around a simple idea: people across Botswana and the wider SADC region deserve useful context before making important vehicle decisions.</p>
+            <p>We bring recorded vehicle events into one clearer view, with a focus on evidence, local realities and honest signals when a history is incomplete.</p>
+            <a class="text-link" href="#mission">What guides us <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="about-principles reveal-grid">
+            <article>
+              <span>01</span>
+              <h3>Rooted here</h3>
+              <p>Designed around Botswana and cross-border vehicle journeys.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Evidence first</h3>
+              <p>Clear signals, without pretending missing records are certainty.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Made for people</h3>
+              <p>Helpful context for buyers, owners and vehicle partners.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section expertise-section" id="services" aria-labelledby="servicesTitle">
+        <div class="section-wrap">
+          <div class="section-heading reveal">
+            <p class="section-label">Our expertise</p>
+            <h2 id="servicesTitle">Vehicle intelligence <em>solutions.</em></h2>
+            <p class="section-intro">Comprehensive verification designed for the Botswana and SADC market.</p>
+          </div>
+          <div class="service-grid reveal-grid" id="servicesGrid">
+            <article class="service-card">
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.8h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5.3a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 4v4h4M9 13h6M9 16.5h6"/></svg></span>
+              <p class="service-index">01 / HISTORY</p>
+              <h3>Vehicle history</h3>
+              <p>Bring recorded ownership, accident and service events into one clearer picture.</p>
+              <a class="text-link" href="#check">Check a vehicle <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="service-card">
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5.3c0 4.6-2.9 7.8-7 9.7-4.1-1.9-7-5.1-7-9.7V6l7-3Z"/><path d="m8.7 12.1 2.2 2.2 4.5-4.7"/></svg></span>
+              <p class="service-index">02 / INTEGRITY</p>
+              <h3>Fraud prevention</h3>
+              <p>Surface signals linked to chassis cloning, mileage inconsistencies and hidden risk.</p>
+              <a class="text-link" href="#check">Check a vehicle <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="service-card">
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span>
+              <p class="service-index">03 / COMPLIANCE</p>
+              <h3>Compliance checks</h3>
+              <p>Make cross-border history and local verification needs easier to navigate.</p>
+              <a class="text-link" href="#mission">Our mission <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="service-card">
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.2 2.8 5 13h6l-.2 8.2L19 11h-6l.2-8.2Z"/></svg></span>
+              <p class="service-index">04 / CLARITY</p>
+              <h3>Instant reports</h3>
+              <p>Get the important details in a concise report, ready for your next decision.</p>
+              <a class="text-link" href="#check">Start a check <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section results-section" id="results" aria-labelledby="resultsTitle">
+        <div class="section-wrap">
+          <div class="section-heading reveal">
+            <p class="section-label">Proven results</p>
+            <h2 id="resultsTitle">Results across <em>industries.</em></h2>
+          </div>
+          <p class="proof-note reveal">Illustrative outcomes — validate client names and results before publication.</p>
+          <div class="results-grid reveal-grid" id="casesGrid">
+            <article class="result-card">
+              <div class="result-topline"><span>Insurance</span><span class="result-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5.3c0 4.6-2.9 7.8-7 9.7-4.1-1.9-7-5.1-7-9.7V6l7-3Z"/><path d="m8.7 12.1 2.2 2.2 4.5-4.7"/></svg></span></div>
+              <p class="result-client">Mokoena Insurance Group</p>
+              <h3><span>65%</span> claims fraud reduction</h3>
+              <p class="result-description">A vehicle-history view designed to help insurance teams spot inconsistencies earlier.</p>
+              <a class="text-link" href="#contact">View case study <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="result-card">
+              <div class="result-topline"><span>Logistics</span><span class="result-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="17.5" cy="19" r="1.8"/></svg></span></div>
+              <p class="result-client">SADC Logistics</p>
+              <h3><span>20%</span> operational savings</h3>
+              <p class="result-description">A more consistent way to verify vehicles moving across regional routes.</p>
+              <a class="text-link" href="#contact">View case study <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="result-card">
+              <div class="result-topline"><span>Customs</span><span class="result-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11M9 12h6M9 15h6"/></svg></span></div>
+              <p class="result-client">Botswana Customs</p>
+              <h3>Hours to <span>minutes</span></h3>
+              <p class="result-description">A clearer view of vehicle identity to support a faster verification process.</p>
+              <a class="text-link" href="#contact">View case study <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section testimonials-section" id="testimonials" aria-labelledby="testimonialsTitle">
+        <div class="section-wrap">
+          <div class="section-heading reveal">
+            <p class="section-label">Testimonials</p>
+            <h2 id="testimonialsTitle">What our clients <em>say.</em></h2>
+          </div>
+          <p class="proof-note reveal">Sample testimonial copy — replace with approved client quotations before publication.</p>
+          <div class="testimonial-grid reveal-grid" id="testimonialsGrid">
+            <figure class="quote-card">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote>AutoArchives gives our team a clearer view of vehicle history, so we can make decisions with confidence.</blockquote>
+              <figcaption><span class="avatar-initials">TM</span><span><strong>Thabo Mokoena</strong><small>CEO, Mokoena Insurance Group</small></span></figcaption>
+            </figure>
+            <figure class="quote-card">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote>Getting a vehicle report in two minutes changes the pace of every check. It’s simple, clear and easy to act on.</blockquote>
+              <figcaption><span class="avatar-initials">GP</span><span><strong>Grace Phiri</strong><small>Fleet Manager, SADC Logistics</small></span></figcaption>
+            </figure>
+            <figure class="quote-card">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote>What once took hours now takes minutes. That is a meaningful shift for teams working across borders.</blockquote>
+              <figcaption><span class="avatar-initials">KD</span><span><strong>Kagiso Dlamini</strong><small>Director, Botswana Customs</small></span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section mission-section" id="mission" aria-labelledby="missionTitle">
+        <div class="section-wrap mission-grid">
+          <div class="mission-copy reveal">
+            <p class="section-label">Our mission</p>
+            <h2 id="missionTitle">Transforming data into <em>trust.</em></h2>
+            <p>Vehicle fraud thrives where the record goes cold. AutoArchives is built to make chassis identity, import history and cross-border details easier to understand—so buyers and partners can make better-informed decisions.</p>
+            <p>From suspected cloning to mileage concerns, our goal is to bring useful context into view while being honest about what the available record can—and cannot—confirm.</p>
+            <a class="button button-gold mission-button" href="#contact">
+              Meet our team
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5"/></svg>
+            </a>
+          </div>
+          <div class="mission-visual reveal" aria-label="Illustration of the AutoArchives trust mission">
+            <div class="visual-frame">
+              <span class="visual-caption">THE AUTOARCHIVES PRINCIPLE</span>
+              <div class="visual-lock" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none"><path d="M19 28v-8a13 13 0 0 1 26 0v8M14 28h36v27H14V28Z"/><circle cx="32" cy="40" r="3"/><path d="M32 43v6"/></svg>
+              </div>
+              <p class="visual-title">Trust, built into<br><em>every record.</em></p>
+              <div class="visual-ledger" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <span class="visual-foot">Tamper-evident by design <span>BW / SADC</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section process-section" id="process" aria-labelledby="processTitle">
+        <div class="section-wrap">
+          <div class="section-heading reveal">
+            <p class="section-label">Our process</p>
+            <h2 id="processTitle">Verification that drives <em>confidence.</em></h2>
+          </div>
+          <div class="process-grid reveal-grid" id="approachGrid">
+            <article class="process-card">
+              <span class="process-number">01</span>
+              <span class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 11h5M10.5 8.5v5"/></svg></span>
+              <h3>Understand</h3>
+              <p>Start with the vehicle’s VIN or registration plate.</p>
+            </article>
+            <article class="process-card">
+              <span class="process-number">02</span>
+              <span class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5.3c0 4.6-2.9 7.8-7 9.7-4.1-1.9-7-5.1-7-9.7V6l7-3Z"/><path d="m8.7 12.1 2.2 2.2 4.5-4.7"/></svg></span>
+              <h3>Verify</h3>
+              <p>Review recorded vehicle events and identity signals.</p>
+            </article>
+            <article class="process-card">
+              <span class="process-number">03</span>
+              <span class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.8h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5.3a1.5 1.5 0 0 1 1-1.5Z"/><path d="M14 4v4h4M9 13h6M9 16.5h6"/></svg></span>
+              <h3>Report</h3>
+              <p>Get a concise summary to inform your next decision.</p>
+            </article>
+            <article class="process-card">
+              <span class="process-number">04</span>
+              <span class="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V9m5 9V5m5 13v-6m5 6V3M2.5 21h19"/></svg></span>
+              <h3>Monitor</h3>
+              <p>Keep a clearer record as new events are added.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="trusted-section" id="trusted" aria-labelledby="trustedTitle">
+        <div class="section-wrap">
+          <div class="trusted-heading reveal">
+            <p class="section-label">A regional point of view</p>
+            <h2 id="trustedTitle">Built for trust.<br><em>Rooted in SADC.</em></h2>
+          </div>
+          <div class="partner-row reveal-grid" id="trustedLogos" aria-label="Partner logo placeholders">
+            <span>Regional insurers</span>
+            <span>Fleet operators</span>
+            <span>Service partners</span>
+            <span>Vehicle buyers</span>
+          </div>
+          <p class="proof-note reveal">Partner marks shown as placeholders.</p>
+        </div>
+      </section>
+
+      <section class="cta-section" id="contact" aria-labelledby="ctaTitle">
+        <div class="cta-orbit cta-orbit-one" aria-hidden="true"></div>
+        <div class="cta-orbit cta-orbit-two" aria-hidden="true"></div>
+        <div class="cta-inner reveal">
+          <p class="section-label">Ready to begin?</p>
+          <h2 id="ctaTitle">Ready to transform your vehicle <em>verification?</em></h2>
+          <p>Talk with our team about a more considered approach to vehicle history across Botswana and SADC.</p>
+          <a class="button button-gold cta-button" href="#check">
+            Get started today
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5"/></svg>
+          </a>
+          <span class="cta-signoff">A little more certainty, before you decide.</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="footer">
+      <div class="section-wrap">
+        <div class="footer-main">
+          <div class="footer-brand-column">
+            <a class="brand footer-brand" href="#top" aria-label="AutoArchives home">
+              <span class="brand-mark" aria-hidden="true">
+                <span class="brand-monogram">
+                  <span class="monogram-a monogram-a-first">A</span>
+                  <span class="monogram-a monogram-a-second">A</span>
+                </span>
+              </span>
+              <span class="brand-lockup">
+                <span class="brand-name"><span class="brand-auto">Auto</span><span class="brand-archives">Archives</span></span>
+                <span class="brand-descriptor">VEHICLE INTELLIGENCE</span>
+              </span>
+            </a>
+            <p class="footer-description">Vehicle history, made clearer. Built for Botswana and the journeys that cross SADC.</p>
+            <a class="button button-gold footer-cta" href="#check">
+              Check a vehicle
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5"/></svg>
+            </a>
+          </div>
+          <nav class="footer-column" aria-label="Footer navigation">
+            <h2 class="footer-heading">Menu</h2>
+            <ul class="footer-link-list">
+              <li><a href="#top">Home</a></li>
+              <li><a href="#about">About us</a></li>
+              <li><a href="#services">What we do</a></li>
+              <li><a href="#results">Results</a></li>
+              <li><a href="#process">Our process</a></li>
+              <li><a href="/owner">My vehicles</a></li>
+            </ul>
+          </nav>
+          <div class="footer-column" aria-label="Social channels">
+            <h2 class="footer-heading">Socials</h2>
+            <p class="footer-note">Our social channels are coming soon.</p>
+            <div class="footer-social-rail" role="group" aria-label="Social profiles coming soon">
+              <button type="button" disabled aria-label="Facebook profile coming soon">f</button>
+              <button type="button" disabled aria-label="X profile coming soon">X</button>
+              <button type="button" disabled aria-label="Instagram profile coming soon">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="4"/><circle cx="10" cy="10" r="3.3"/><circle class="icon-fill" cx="14.8" cy="5.4" r=".9"/></svg>
+              </button>
+              <button type="button" disabled aria-label="Video channel coming soon">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.2 4.5 8.2 5.5-8.2 5.5V4.5Z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="footer-column footer-contact">
+            <h2 class="footer-heading">Contact</h2>
+            <p class="footer-contact-lead">Botswana &amp; SADC</p>
+            <p>For support or partnership enquiries, contact details will be shared here soon.</p>
+            <a href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Built by AutoArchives Botswana · © <span id="copyrightYear">2026</span></span>
+          <div class="footer-meta">
+            <span>Botswana &amp; SADC</span>
+            <span>P49 per check</span>
+            <span>Report in 2 minutes</span>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    </div>
+
+    <div class="toast" id="toast" role="alert" aria-live="assertive" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v4.3m0 3.2h.01"/></svg>
+      <span id="toastMessage"></span>
+    </div>
+  </body>
+</html>

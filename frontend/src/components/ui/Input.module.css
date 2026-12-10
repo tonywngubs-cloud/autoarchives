@@ -1,0 +1,144 @@
+/* Hallmark · v2.0.0 · theme: AutoArchives (by request) · genre: modern-minimal · job: check vehicle, action in hero and beside price · stamp: 2026-12-06T00:00:00Z */
+/* critique: tokens established; transitions explicit; emoji removed; copy polished; layout constraints fixed */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.required {
+  color: var(--color-semantic-red);
+  margin-left: var(--space-1);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  color: var(--color-input-text);
+  background: var(--color-input-bg);
+  border: 1px solid var(--color-input-border-default);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-input-border-focus);
+  box-shadow: 0 0 0 3px var(--color-input-focus-ring);
+  transform: scale(1.005);
+}
+
+.input:focus:not(:read-only),
+.textarea:focus:not(:read-only) {
+  animation: input-focus var(--transition-base) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes input-focus {
+  0% { box-shadow: 0 0 0 0 var(--color-input-focus-ring); }
+  50% { box-shadow: 0 0 0 4px var(--color-input-focus-ring); }
+  100% { box-shadow: 0 0 0 3px var(--color-input-focus-ring); }
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--color-input-placeholder);
+  opacity: 1;
+}
+
+.input:disabled,
+.textarea:disabled {
+  background: var(--color-input-disabled-bg);
+  color: var(--color-input-disabled-text);
+  cursor: not-allowed;
+}
+
+.hasError .input,
+.hasError .textarea {
+  border-color: var(--color-input-error-border);
+  animation: input-error var(--transition-base) cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.hasError .input:focus,
+.hasError .textarea:focus {
+  box-shadow: 0 0 0 3px var(--color-input-error-focus-ring);
+}
+
+@keyframes input-error {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+/* Success state - when field becomes valid after error */
+.hasSuccess .input,
+.hasSuccess .textarea {
+  border-color: var(--color-success);
+  animation: input-success var(--transition-base) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes input-success {
+  0% { box-shadow: 0 0 0 0 var(--color-success); }
+  50% { box-shadow: 0 0 0 6px var(--color-success); }
+  100% { box-shadow: 0 0 0 0 var(--color-success); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input:focus:not(:read-only),
+  .textarea:focus:not(:read-only),
+  .hasError .input,
+  .hasError .textarea,
+  .hasSuccess .input,
+  .hasSuccess .textarea {
+    animation: none;
+  }
+}
+
+.textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.error {
+  font-size: var(--font-size-xs);
+  color: var(--color-semantic-red);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.error::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F05D68' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin: 0;
+}

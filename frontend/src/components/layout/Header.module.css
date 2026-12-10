@@ -1,0 +1,195 @@
+/* Hallmark · v2.0.0 · theme: AutoArchives (by request) · genre: modern-minimal · job: check vehicle, action in hero and beside price · stamp: 2026-12-06T00:00:00Z */
+/* critique: tokens established; transitions explicit; emoji removed; copy polished; layout constraints fixed */
+
+.header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 0 0 64px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(var(--space-3), 3.4vw, var(--space-6));
+  background: var(--color-header-poster-bg);
+  view-transition-name: nav;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-logo-text);
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--color-accent-gold);
+  outline-offset: 4px;
+}
+
+.logo:hover {
+  color: var(--color-logo-text);
+}
+
+.logo > span:last-child > span {
+  color: var(--color-logo-accent);
+}
+
+.logoMark {
+  color: var(--color-logo-text);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.navLink {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-nav-link-border);
+  border-radius: 999px;
+  color: var(--color-nav-link-text);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.navLink:hover {
+  border-color: var(--color-nav-link-border-hover);
+  color: var(--color-nav-link-text-hover);
+}
+
+.navLink:active {
+  background: var(--color-nav-link-bg-hover);
+}
+
+.navPrimary {
+  border-color: var(--color-nav-primary-border);
+  background: var(--color-nav-primary-bg);
+  color: var(--color-nav-primary-text);
+}
+
+.navPrimary:hover {
+  border-color: var(--color-nav-primary-border-hover);
+  background: var(--color-nav-primary-bg-hover);
+  color: var(--color-nav-primary-text);
+}
+
+.navPrimary:active {
+  transform: translateY(1px);
+}
+
+.menuButton {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  border: 1px solid var(--color-menu-btn-border);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menuButton:focus-visible {
+  outline: 2px solid var(--color-accent-gold);
+  outline-offset: 2px;
+}
+
+.menuButton span {
+  width: 11px;
+  height: 1px;
+  background: var(--color-menu-btn-bar);
+}
+
+.menuButton:hover {
+  border-color: var(--color-menu-btn-border-hover);
+}
+
+.menuButton:active span {
+  background: var(--color-accent-gold);
+}
+
+.menuButton:hover span {
+  background: var(--color-menu-btn-bar-hover);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% - 4px);
+  right: clamp(var(--space-3), 3.4vw, var(--space-6));
+  z-index: 3;
+  display: flex;
+  min-width: 192px;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--color-menu-bg);
+  box-shadow: 0 16px 32px var(--color-menu-shadow);
+}
+
+.menuHeading {
+  padding: 0 var(--space-2) var(--space-2);
+  color: var(--color-menu-heading);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.menu a,
+.menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: var(--space-2);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.menu a:focus-visible,
+.menu button:focus-visible {
+  outline: 2px solid var(--color-accent-gold);
+  outline-offset: -2px;
+}
+
+.menu a:hover,
+.menu button:hover {
+  background: var(--color-menu-link-hover-bg);
+}
+
+.menu a:active,
+.menu button:active {
+  background: var(--color-accent-gold-soft);
+}
+
+.menu a {
+  transition: background var(--transition-fast);
+}

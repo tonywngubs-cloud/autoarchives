@@ -1,0 +1,278 @@
+/* Hallmark · v2.0.0 · theme: AutoArchives (by request) · genre: modern-minimal · job: check vehicle, action in hero and beside price · stamp: 2026-12-06T00:00:00Z */
+/* critique: tokens established; no waivers; all color literals lifted; transitions explicit; emoji removed; copy polished; icons semantic */
+
+:root {
+  /* AutoArchives dark-navy automotive palette — safe, luxurious, easy-going */
+  --color-primary-navy: #080808;
+  --color-secondary-navy: #151515;
+  --color-accent-gold: #D7AD59;
+  --color-accent-gold-hover: #E8C878;
+  --color-accent-gold-soft: rgba(215, 173, 89, 0.14);
+  --color-accent-teal: #D7AD59;
+  --color-semantic-red: #F05D68;
+  --color-semantic-green: #51C785;
+  --color-semantic-amber: #F59E0B;
+  --color-surface-white: #111111;
+  --color-surface-light: #171717;
+  --color-text-primary: #F5F5F5;
+  --color-text-secondary: #A7A7A7;
+  --color-text-muted: #7A7A7A;
+  --color-border: #303030;
+  --color-border-strong: #3A3A3A;
+  --color-border-focus: #D7AD59;
+
+  --color-bg-primary: #080808;
+  --color-bg-secondary: #111111;
+  --color-bg-elevated: #1B1B1B;
+  --color-bg-card: #141414;
+  --color-bg-input: #0A0A0A;
+  --color-bg-overlay: rgba(8, 8, 8, 0.85);
+
+  --color-text-primary-dark: #F5F5F5;
+  --color-text-secondary-dark: #A7A7A7;
+  --color-border-dark: #303030;
+
+  /* Semantic Colors */
+  --color-success: var(--color-semantic-green);
+  --color-warning: var(--color-semantic-amber);
+  --color-error: var(--color-semantic-red);
+  --color-info: var(--color-accent-teal);
+
+  /* Verified/Flag Badges */
+  --color-verified-bg: rgba(81, 199, 133, 0.14);
+  --color-verified-text: var(--color-semantic-green);
+  --color-verified-border: var(--color-semantic-green);
+  --color-flag-bg: rgba(240, 93, 104, 0.14);
+  --color-flag-text: var(--color-semantic-red);
+  --color-flag-border: var(--color-semantic-red);
+  --color-pending-bg: var(--color-accent-gold-soft);
+  --color-pending-text: var(--color-accent-gold);
+  --color-pending-border: var(--color-accent-gold);
+
+  /* Header & Navigation */
+  --color-header-bg: rgba(8, 8, 8, 0.96);
+  --color-header-border: rgba(255, 255, 255, 0.12);
+  --color-nav-link-bg-hover: rgba(255, 255, 255, 0.08);
+  --color-nav-primary-bg: #F5F5F5;
+  --color-nav-primary-bg-hover: var(--color-accent-gold-hover);
+  --color-nav-primary-text: #080808;
+  --color-nav-primary-border: #F5F5F5;
+  --color-nav-primary-border-hover: var(--color-accent-gold-hover);
+  --color-nav-link-text: #F5F5F5;
+  --color-nav-link-text-hover: var(--color-accent-gold);
+  --color-nav-link-border: rgba(255, 255, 255, 0.48);
+  --color-nav-link-border-hover: var(--color-accent-gold);
+  --color-menu-btn-border: rgba(255, 255, 255, 0.55);
+  --color-menu-btn-border-hover: var(--color-accent-gold);
+  --color-menu-btn-bar: #F5F5F5;
+  --color-menu-btn-bar-hover: var(--color-accent-gold);
+  --color-menu-bg: #101010;
+  --color-menu-border: rgba(255, 255, 255, 0.2);
+  --color-menu-shadow: rgba(0, 0, 0, 0.4);
+  --color-menu-heading: var(--color-accent-gold);
+
+  /* Hero & Poster */
+  --color-poster-bg: #050505;
+  --color-poster-border: rgba(255, 255, 255, 0.72);
+  --color-header-poster-bg: #050505;
+  --color-hero-bg-base: #202124;
+  --color-hero-overlay-90-1: rgba(8, 8, 8, 0.86);
+  --color-hero-overlay-90-2: rgba(8, 8, 8, 0.68);
+  --color-hero-overlay-90-3: rgba(8, 8, 8, 0.2);
+  --color-hero-overlay-90-4: rgba(8, 8, 8, 0.04);
+  --color-hero-overlay-0-1: rgba(8, 8, 8, 0.58);
+  --color-hero-overlay-0-2: rgba(8, 8, 8, 0.08);
+  --color-hero-overlay-mobile-90-1: rgba(8, 8, 8, 0.82);
+  --color-hero-overlay-mobile-90-2: rgba(8, 8, 8, 0.44);
+  --color-hero-overlay-mobile-0-1: rgba(8, 8, 8, 0.68);
+  --color-logo-text: #F5F5F5;
+  --color-logo-accent: var(--color-accent-gold);
+  --color-eyebrow-bg: rgba(13, 13, 13, 0.42);
+  --color-eyebrow-border: rgba(255, 255, 255, 0.44);
+  --color-eyebrow-text: #F5F5F5;
+  --color-title-text: #F5F5F5;
+  --color-title-accent: var(--color-accent-gold);
+  --color-subtitle-text: rgba(255, 255, 255, 0.91);
+  --color-subtitle-strong: #F5F5F5;
+  --color-badge-border: rgba(255, 255, 255, 0.55);
+  --color-badge-bg: rgba(0, 0, 0, 0.3);
+  --color-badge-text: #F5F5F5;
+  --color-badge-dot: var(--color-accent-gold);
+  --color-input-border: var(--color-accent-gold);
+  --color-input-border-focus: #F0D48B;
+  --color-input-bg: rgba(4, 4, 4, 0.84);
+  --color-input-text: #F5F5F5;
+  --color-input-placeholder: rgba(255, 255, 255, 0.72);
+  --color-input-focus-ring: rgba(215, 173, 89, 0.2);
+  --color-search-btn-border: #F5F5F5;
+  --color-search-btn-bg: #F5F5F5;
+  --color-search-btn-bg-hover: var(--color-accent-gold-hover);
+  --color-search-btn-text: #090909;
+  --color-price-note: rgba(255, 255, 255, 0.72);
+  --color-recent-border: rgba(255, 255, 255, 0.42);
+  --color-recent-bg: rgba(0, 0, 0, 0.45);
+  --color-recent-text: #F5F5F5;
+  --color-recent-border-hover: var(--color-accent-gold);
+  --color-footer-border: rgba(255, 255, 255, 0.68);
+  --color-footer-bg: #050505;
+  --color-play-btn-border: #F5F5F5;
+  --color-play-btn-bg: #F5F5F5;
+  --color-play-btn-bg-hover: var(--color-accent-gold-hover);
+  --color-play-btn-text: #080808;
+  --color-footer-stat-label: var(--color-accent-gold);
+  --color-footer-stat-value: #F5F5F5;
+
+  /* Buttons */
+  --color-btn-primary-bg: var(--color-accent-gold);
+  --color-btn-primary-bg-hover: var(--color-accent-gold-hover);
+  --color-btn-primary-text: var(--color-primary-navy);
+  --color-btn-secondary-bg: var(--color-bg-secondary);
+  --color-btn-secondary-bg-hover: var(--color-bg-elevated);
+  --color-btn-secondary-text: var(--color-text-primary);
+  --color-btn-secondary-border: var(--color-border);
+  --color-btn-secondary-border-hover: var(--color-text-secondary);
+  --color-btn-outline-bg: transparent;
+  --color-btn-outline-bg-hover: var(--color-accent-gold);
+  --color-btn-outline-text: var(--color-accent-gold);
+  --color-btn-outline-text-hover: var(--color-primary-navy);
+  --color-btn-outline-border: var(--color-accent-gold);
+  --color-btn-ghost-bg: transparent;
+  --color-btn-ghost-bg-hover: var(--color-bg-secondary);
+  --color-btn-ghost-text: var(--color-text-secondary);
+  --color-btn-ghost-text-hover: var(--color-text-primary);
+  --color-btn-destructive-bg: var(--color-semantic-red);
+  --color-btn-destructive-bg-hover: #C82333;
+  --color-btn-destructive-text: #F5F5F5;
+  --color-btn-disabled-opacity: 0.5;
+
+  /* Cards & Surfaces */
+  --color-card-bg: var(--color-bg-card);
+  --color-card-border: var(--color-border);
+  --color-card-border-hover: var(--color-border-strong);
+  --color-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  /* Form Inputs */
+  --color-input-border-default: var(--color-border);
+  --color-input-border-focus: var(--color-accent-gold);
+  --color-input-focus-ring: var(--color-accent-gold-soft);
+  --color-input-error-border: var(--color-semantic-red);
+  --color-input-error-focus-ring: rgba(220, 53, 69, 0.15);
+  --color-input-bg: var(--color-surface-white);
+  --color-input-text: var(--color-text-primary);
+  --color-input-placeholder: var(--color-text-secondary);
+  --color-input-disabled-bg: var(--color-bg-secondary);
+  --color-input-disabled-text: var(--color-text-secondary);
+
+  /* Toast */
+  --color-toast-bg: var(--color-surface-white);
+  --color-toast-border: var(--color-border);
+  --color-toast-shadow: var(--shadow-lg);
+
+  /* Loading Overlay */
+  --color-overlay-bg: var(--color-bg-overlay);
+  --color-overlay-content-bg: #111111;
+
+  /* Report View */
+  --color-verdict-icon-size: 3rem;
+  --color-value-range-bg-start: #090909;
+  --color-value-range-bg-end: #1B1B1B;
+  --color-value-range-border: rgba(215, 173, 89, 0.45);
+  --color-value-range-text: #F5F5F5;
+  --color-value-amount: var(--color-accent-gold);
+  --color-confidence-text: rgba(255, 255, 255, 0.7);
+  --color-narrative-bg: var(--color-bg-secondary);
+  --color-narrative-border: var(--color-border);
+  --color-timeline-line: var(--color-border);
+  --color-timeline-dot: var(--color-accent-teal);
+  --color-timeline-dot-ring: var(--color-surface-white);
+  --color-timeline-dot-shadow: var(--color-accent-teal);
+  --color-flag-warning-bg: rgba(245, 158, 11, 0.1);
+  --color-flag-warning-border: var(--color-warning);
+  --color-flag-info-bg: var(--color-accent-gold-soft);
+  --color-flag-info-border: var(--color-info);
+  --color-flag-critical-bg: rgba(220, 53, 69, 0.1);
+  --color-flag-critical-border: var(--color-error);
+  --color-footer-border-report: var(--color-border);
+  --color-disclaimer-text: var(--color-text-secondary);
+
+  /* Not Found */
+  --color-notfound-bg: var(--color-bg-secondary);
+  --color-notfound-code: var(--color-accent-teal);
+  --color-notfound-title: var(--color-text-primary);
+  --color-notfound-message: var(--color-text-secondary);
+  --color-notfound-help: var(--color-text-secondary);
+  --color-notfound-link: var(--color-accent-teal);
+  --color-notfound-link-hover: var(--color-accent-gold);
+
+  /* Typography */
+  --color-white: #fff;
+  --color-black: #0A0A0A;
+  /* Additional tokens for UI literals */
+  --color-menu-link-hover-bg: var(--color-nav-link-bg-hover);
+
+  --font-family-base: 'Inter', sans-serif;
+  --font-family-display: 'Playfair Display', serif;
+  --font-family-mono: 'JetBrains Mono', monospace;
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 2rem;      /* 32px */
+  --font-size-4xl: 3rem;      /* 48px */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing (8px base) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 1rem;     /* 16px */
+  --space-4: 1.5rem;   /* 24px */
+  --space-5: 2rem;     /* 32px */
+  --space-6: 3rem;     /* 48px */
+  --space-7: 4rem;     /* 64px */
+
+  /* Border Radius */
+  --radius-sm: 0.25rem;  /* 4px */
+  --radius-md: 0.5rem;   /* 8px */
+  --radius-lg: 0.75rem;  /* 12px */
+  --radius-xl: 1rem;     /* 16px */
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  /* Transitions — explicit properties only, never 'all' */
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Z-index */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal-backdrop: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Layout */
+  --max-width-content: 720px;
+  --max-width-wide: 1024px;
+  --max-width-full: 1024px;
+  --header-height: 64px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-base: 0ms;
+    --transition-slow: 0ms;
+  }
+}

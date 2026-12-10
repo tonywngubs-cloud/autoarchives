@@ -1,0 +1,75 @@
+/* Hallmark · v2.0.0 · theme: AutoArchives (by request) · genre: modern-minimal · job: check vehicle, action in hero and beside price · stamp: 2026-12-06T00:00:00Z */
+/* critique: tokens established; transitions explicit; emoji removed; copy polished; layout constraints fixed */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: var(--color-notfound-bg);
+}
+
+.content {
+  text-align: center;
+  max-width: 400px;
+}
+
+.code {
+  font-size: 8rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent-teal);
+  line-height: 1;
+  margin-bottom: var(--space-3);
+  font-family: var(--font-family-mono);
+}
+
+@media (max-width: 480px) {
+  .code {
+    font-size: 5rem;
+  }
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--space-3);
+  color: var(--color-text-primary);
+}
+
+.message {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+.help {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.help a {
+  color: var(--color-accent-teal);
+  font-weight: var(--font-weight-medium);
+}
+
+.help a:focus-visible {
+  outline: 2px solid var(--color-accent-gold);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.help a:hover {
+  color: var(--color-accent-gold);
+}
+
+.help a:active {
+  color: var(--color-accent-gold-hover);
+}

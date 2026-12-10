@@ -1,0 +1,456 @@
+/* Hallmark · Motion Thesis · AutoArchives · stamp: 2026-12-10T00:00:00Z */
+/* Thesis: "Verified certainty in motion" — every transition reinforces trust.
+   The gold accent is the protagonist; navy is the stage. Motion feels substantial,
+   never playful — like a vault door sealing, not a confetti cannon. */
+
+/* ════════════════════════════════════════════════════════════════════════════
+   TIMING PALETTE (mirrors tokens.css)
+   ════════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Entrance — hero sequence, page loads */
+  --motion-duration-entrance-fast: 300ms;   /* eyebrow, badges */
+  --motion-duration-entrance-base: 500ms;   /* title, subtitle */
+  --motion-duration-entrance-slow: 700ms;   /* form, stats */
+
+  /* Continuity — route transitions, step changes */
+  --motion-duration-continuity: 400ms;
+
+  /* Feedback — buttons, inputs, toasts */
+  --motion-duration-feedback-fast: 120ms;   /* press, hover */
+  --motion-duration-feedback-base: 200ms;   /* focus, validation */
+  --motion-duration-feedback-slow: 300ms;   /* toast exit, skeleton */
+
+  /* Easing — single authoritative curve, mirrors cubic-bezier(0.2, 0.8, 0.2, 1) */
+  --motion-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);      /* gentle overshoot for hero */
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);             /* crisp exits */
+  --motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);    /* subtle bounce for counters */
+
+  /* Stagger increments */
+  --motion-stagger-step: 80ms;
+  --motion-stagger-step-lg: 120ms;
+
+  /* Reduced motion overrides */
+  --motion-duration-entrance-fast-reduced: 1ms;
+  --motion-duration-entrance-base-reduced: 1ms;
+  --motion-duration-entrance-slow-reduced: 1ms;
+  --motion-duration-continuity-reduced: 1ms;
+  --motion-duration-feedback-fast-reduced: 1ms;
+  --motion-duration-feedback-base-reduced: 1ms;
+  --motion-duration-feedback-slow-reduced: 1ms;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   KEYFRAMES — ENTRANCE
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes motion-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes motion-fade-up-tight {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes motion-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes motion-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes motion-slide-in-right {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes motion-slide-in-left {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   KEYFRAMES — SCROLL REVEAL
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes motion-reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes motion-reveal-scale {
+  from { opacity: 0; transform: scale(0.98); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   KEYFRAMES — COUNTERS & NUMBERS
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes motion-count-up {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes motion-number-tick {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   KEYFRAMES — TIMELINE / LIST REVEAL
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes motion-timeline-reveal {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes motion-list-stagger {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   KEYFRAMES — SKELETON / LOADING
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes motion-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes motion-pulse-soft {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   KEYFRAMES — TOAST / NOTIFICATION
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes motion-toast-enter {
+  from { opacity: 0; transform: translateX(100%) translateY(-8px) scale(0.96); }
+  to   { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+}
+
+@keyframes motion-toast-exit {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to   { opacity: 0; transform: translateX(120%) scale(0.92); }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   KEYFRAMES — FORM FEEDBACK
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes motion-input-focus {
+  from { box-shadow: 0 0 0 0 var(--color-form-focus-shadow); }
+  to   { box-shadow: 0 0 0 4px var(--color-form-focus-shadow); }
+}
+
+@keyframes motion-input-error {
+  0%, 100% { border-color: var(--color-error); }
+  25%      { border-color: var(--color-error); transform: translateX(-4px); }
+  75%      { transform: translateX(4px); }
+}
+
+@keyframes motion-input-success {
+  from { box-shadow: 0 0 0 0 var(--color-success); }
+  to   { box-shadow: 0 0 0 4px var(--color-success); }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   KEYFRAMES — CARD / INTERACTIVE
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@keyframes motion-card-hover {
+  from { transform: translateY(0); box-shadow: var(--shadow-sm); }
+  to   { transform: translateY(-4px); box-shadow: var(--shadow-xl); }
+}
+
+@keyframes motion-card-press {
+  from { transform: translateY(-4px) scale(1); }
+  to   { transform: translateY(0) scale(0.98); }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES — ENTRANCE (apply directly or via JS IntersectionObserver)
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.motion-entrance-fade-up {
+  animation: motion-fade-up var(--motion-duration-entrance-base) var(--motion-ease-entrance) forwards;
+  opacity: 0;
+}
+
+.motion-entrance-fade-up-tight {
+  animation: motion-fade-up-tight var(--motion-duration-entrance-fast) var(--motion-ease-entrance) forwards;
+  opacity: 0;
+}
+
+.motion-entrance-fade-in {
+  animation: motion-fade-in var(--motion-duration-entrance-fast) var(--motion-ease-standard) forwards;
+  opacity: 0;
+}
+
+.motion-entrance-scale-in {
+  animation: motion-scale-in var(--motion-duration-entrance-base) var(--motion-ease-entrance) forwards;
+  opacity: 0;
+}
+
+.motion-entrance-slide-right {
+  animation: motion-slide-in-right var(--motion-duration-entrance-base) var(--motion-ease-entrance) forwards;
+  opacity: 0;
+}
+
+.motion-entrance-slide-left {
+  animation: motion-slide-in-left var(--motion-duration-entrance-base) var(--motion-ease-entrance) forwards;
+  opacity: 0;
+}
+
+/* Stagger delays — apply via inline style or nth-child */
+.motion-stagger-1 { animation-delay: calc(1 * var(--motion-stagger-step)); }
+.motion-stagger-2 { animation-delay: calc(2 * var(--motion-stagger-step)); }
+.motion-stagger-3 { animation-delay: calc(3 * var(--motion-stagger-step)); }
+.motion-stagger-4 { animation-delay: calc(4 * var(--motion-stagger-step)); }
+.motion-stagger-5 { animation-delay: calc(5 * var(--motion-stagger-step)); }
+.motion-stagger-6 { animation-delay: calc(6 * var(--motion-stagger-step)); }
+.motion-stagger-7 { animation-delay: calc(7 * var(--motion-stagger-step)); }
+.motion-stagger-8 { animation-delay: calc(8 * var(--motion-stagger-step)); }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES — SCROLL REVEAL (IntersectionObserver adds .is-visible)
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.motion-reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--motion-duration-continuity) var(--motion-ease-standard),
+              transform var(--motion-duration-continuity) var(--motion-ease-standard);
+}
+
+.motion-reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.motion-reveal-scale {
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity var(--motion-duration-continuity) var(--motion-ease-standard),
+              transform var(--motion-duration-continuity) var(--motion-ease-standard);
+}
+
+.motion-reveal-scale.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger for grid children — parent gets .motion-stagger-children */
+.motion-stagger-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--motion-duration-continuity) var(--motion-ease-standard),
+              transform var(--motion-duration-continuity) var(--motion-ease-standard);
+}
+
+.motion-stagger-children.is-visible > *:nth-child(1)  { transition-delay: calc(0 * var(--motion-stagger-step)); }
+.motion-stagger-children.is-visible > *:nth-child(2)  { transition-delay: calc(1 * var(--motion-stagger-step)); }
+.motion-stagger-children.is-visible > *:nth-child(3)  { transition-delay: calc(2 * var(--motion-stagger-step)); }
+.motion-stagger-children.is-visible > *:nth-child(4)  { transition-delay: calc(3 * var(--motion-stagger-step)); }
+.motion-stagger-children.is-visible > *:nth-child(5)  { transition-delay: calc(4 * var(--motion-stagger-step)); }
+.motion-stagger-children.is-visible > *:nth-child(6)  { transition-delay: calc(5 * var(--motion-stagger-step)); }
+.motion-stagger-children.is-visible > *:nth-child(7)  { transition-delay: calc(6 * var(--motion-stagger-step)); }
+.motion-stagger-children.is-visible > *:nth-child(8)  { transition-delay: calc(7 * var(--motion-stagger-step)); }
+
+.motion-stagger-children.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES — COUNTERS
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.motion-count-up {
+  animation: motion-count-up 800ms var(--motion-ease-spring) forwards;
+  opacity: 0;
+}
+
+.motion-count-up-delay-1 { animation-delay: 100ms; }
+.motion-count-up-delay-2 { animation-delay: 200ms; }
+.motion-count-up-delay-3 { animation-delay: 300ms; }
+.motion-count-up-delay-4 { animation-delay: 400ms; }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES — TIMELINE
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.motion-timeline-item {
+  opacity: 0;
+  transform: translateX(-16px);
+  animation: motion-timeline-reveal 500ms var(--motion-ease-standard) forwards;
+}
+
+.motion-timeline-item:nth-child(1)  { animation-delay: 0ms; }
+.motion-timeline-item:nth-child(2)  { animation-delay: 100ms; }
+.motion-timeline-item:nth-child(3)  { animation-delay: 200ms; }
+.motion-timeline-item:nth-child(4)  { animation-delay: 300ms; }
+.motion-timeline-item:nth-child(5)  { animation-delay: 400ms; }
+.motion-timeline-item:nth-child(6)  { animation-delay: 500ms; }
+.motion-timeline-item:nth-child(7)  { animation-delay: 600ms; }
+.motion-timeline-item:nth-child(8)  { animation-delay: 700ms; }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES — SKELETON
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.motion-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-skeleton-base) 25%,
+    var(--color-skeleton-highlight) 50%,
+    var(--color-skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: motion-shimmer 1.5s var(--motion-ease-standard) infinite;
+}
+
+.motion-pulse-soft {
+  animation: motion-pulse-soft 2s var(--motion-ease-standard) infinite;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES — TOAST
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.motion-toast-enter {
+  animation: motion-toast-enter 300ms var(--motion-ease-entrance) forwards;
+}
+
+.motion-toast-exit {
+  animation: motion-toast-exit 250ms var(--motion-ease-exit) forwards;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES — FORM FEEDBACK
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.motion-input-focus {
+  animation: motion-input-focus var(--motion-duration-feedback-base) var(--motion-ease-standard) forwards;
+}
+
+.motion-input-error {
+  animation: motion-input-error 400ms var(--motion-ease-standard);
+}
+
+.motion-input-success {
+  animation: motion-input-success var(--motion-duration-feedback-base) var(--motion-ease-standard) forwards;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES — CARD HOVER (CSS-only, no JS needed)
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.motion-card-lift {
+  transition: transform var(--motion-duration-feedback-base) var(--motion-ease-standard),
+              box-shadow var(--motion-duration-feedback-base) var(--motion-ease-standard);
+}
+
+.motion-card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.motion-card-lift:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   PAGE TRANSITIONS (View Transitions API + CSS fallback)
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-duration-continuity);
+  animation-timing-function: var(--motion-ease-standard);
+}
+
+::view-transition-old(root) {
+  animation-name: motion-fade-in;
+  animation-direction: reverse;
+}
+
+::view-transition-new(root) {
+  animation-name: motion-fade-up-tight;
+}
+
+/* Named transitions for specific elements */
+::view-transition-old(hero-title),
+::view-transition-new(hero-title) {
+  animation-duration: var(--motion-duration-continuity);
+}
+
+::view-transition-old(hero-form),
+::view-transition-new(hero-form) {
+  animation-duration: var(--motion-duration-continuity);
+}
+
+::view-transition-old(nav),
+::view-transition-new(nav) {
+  animation-duration: var(--motion-duration-feedback-base);
+}
+
+/* Fallback for browsers without View Transitions */
+.page-transition {
+  animation: motion-fade-up-tight var(--motion-duration-continuity) var(--motion-ease-standard);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   REDUCED MOTION — kills all motion instantly
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-entrance-fade-up,
+  .motion-entrance-fade-up-tight,
+  .motion-entrance-fade-in,
+  .motion-entrance-scale-in,
+  .motion-entrance-slide-right,
+  .motion-entrance-slide-left,
+  .motion-reveal-up,
+  .motion-reveal-scale,
+  .motion-count-up,
+  .motion-timeline-item,
+  .motion-skeleton,
+  .motion-pulse-soft,
+  .motion-toast-enter,
+  .motion-toast-exit,
+  .motion-input-focus,
+  .motion-input-error,
+  .motion-input-success,
+  .motion-card-lift,
+  .page-transition,
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .motion-reveal-up,
+  .motion-reveal-scale,
+  .motion-stagger-children > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
