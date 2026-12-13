@@ -7,13 +7,13 @@
 web
 
 ## Users
-Public vehicle buyers in Botswana and the SADC region looking for trust and verification before a purchase. They need a fast, reliable, and frictionless way to check vehicle history without the overhead of creating an account.
+Public vehicle buyers across Africa looking for trustworthy vehicle history before a purchase. The initial focus is Botswana and the SADC region, while the long-term vision is to support safer vehicle decisions across the continent. Buyers need a fast, reliable, and frictionless way to check vehicle history without the overhead of creating an account.
 
 ## Product Purpose
-To foster a safe, trustworthy environment in the automotive ecosystem across Southern Africa. AutoArchives closes the transparency gaps left by global platforms that don't cover local realities (odometer fraud, stolen vehicles, cross-border blind spots).
+To foster a safe, trustworthy environment in the automotive ecosystem across Africa, beginning with Botswana and the SADC region. AutoArchives closes transparency gaps around odometer fraud, stolen vehicles, and cross-border blind spots without presenting its initial focus as a permanent geographic limit.
 
 ## Positioning
-The first locally-focused, tamper-evident vehicle history platform for Botswana/SADC. Unlike CarFax or Bumper, it integrates local data realities (Orange Money/MyZaka, SADC cross-border events) and uses a ledger hash-chain to guarantee data integrity.
+An Africa-focused, tamper-evident vehicle history platform, beginning in Botswana and SADC. It is designed around local vehicle-market realities and uses an append-only ledger hash chain to make recorded history tamper-evident.
 
 ## Operating Context
 A high-trust, transactional workflow: single-box VIN/Plate lookup → P49 frictionless payment → immediate 1-page PDF report. The experience is role-tailored (Buyer, Owner, Partner, Admin) with AI-driven summaries to reduce cognitive load.
@@ -37,7 +37,7 @@ A high-trust, transactional workflow: single-box VIN/Plate lookup → P49 fricti
 ## Product Principles
 1. **Frictionless Trust**: No account needed for the primary buyer journey; transaction to report in seconds.
 2. **Evidence-Backed Narrative**: AI summarizes complex history logs into clear, actionable verdicts (VERIFIED vs. RED FLAG).
-3. **Local Integrity**: Designed for the specific fraud patterns of Botswana (odometer rollbacks) and SADC border movements.
+3. **African Reach, Local Integrity**: Build toward safer vehicle decisions across Africa, starting with the specific fraud patterns and cross-border realities of Botswana and SADC.
 4. **Purpose over Self**: Every decision serves the user's safety and the greater good of the ecosystem.
 
 ## Accessibility & Inclusion

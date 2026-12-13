@@ -19,7 +19,7 @@
 ## 2. Business & Market Context
 
 ### Core Mission
-> Foster a **safe, trustworthy environment** in the vehicle ecosystem across Botswana and the wider SADC region — closing the gaps left by Western platforms (CarFax, Bumper) that don't cover local realities.
+> Foster a **safe, trustworthy environment** in the vehicle ecosystem across Africa, beginning with Botswana and the wider SADC region — closing transparency gaps that global platforms may not cover in local vehicle markets.
 
 ### Primary Users & Stakeholders
 | Role | Why They Care |

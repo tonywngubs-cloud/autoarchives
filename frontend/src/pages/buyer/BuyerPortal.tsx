@@ -1,104 +1,164 @@
-import { useState, type FormEvent } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { useToastHelpers } from '../../components/ui';
-import { Button, Input } from '../../components/ui';
-import { extractVin, isValidVin } from '@autoarchives/shared';
-import { useScrollReveal } from '../../hooks/useScrollReveal';
+import { useState, type FormEvent, type KeyboardEvent } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { isValidVin } from '@autoarchives/shared';
 import styles from './BuyerPortal.module.css';
-import '../../styles/motion.css';
+
+const isRegistrationPlate = (value: string) => {
+  const normalized = value.replace(/[\s-]/g, '');
+  return normalized.length >= 4
+    && normalized.length <= 15
+    && /[A-Z]/.test(normalized)
+    && /\d/.test(normalized)
+    && /^[A-Z0-9 -]+$/.test(value);
+};
+
+function ArrowRightIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4.5 12h14m-5.5-5.5L18.5 12 13 17.5" />
+    </svg>
+  );
+}
+
+function ReportIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6M9 16h6" />
+    </svg>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="10.8" cy="10.8" r="6.8" />
+      <path d="m16 16 4.5 4.5" />
+    </svg>
+  );
+}
+
+function GlobeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3.5 12h17M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z" />
+    </svg>
+  );
+}
+
+function VehicleIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="m4 14 1.5-5h13L20 14v5h-2v-2H6v2H4zM6.5 9l2-4h7l2 4M7 12h.01M17 12h.01" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="m3.3 8.1 3 3L12.8 4.8" />
+    </svg>
+  );
+}
+
+function SparkIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="m8 1.8 1.5 4.7 4.7 1.5-4.7 1.5L8 14.2l-1.5-4.7-4.7-1.5 4.7-1.5L8 1.8Z" />
+    </svg>
+  );
+}
+
+function PersonIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="5.1" r="2.3" />
+      <path d="M3.2 14c.4-2.5 2-3.8 4.8-3.8s4.4 1.3 4.8 3.8" />
+    </svg>
+  );
+}
 
 export function BuyerPortal() {
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
-  const { success, error } = useToastHelpers();
+  const { vin: routeVin } = useParams<{ vin: string }>();
   const [searchValue, setSearchValue] = useState(
-    searchParams.get('vin') || searchParams.get('plate') || ''
+    searchParams.get('vin') || searchParams.get('plate') || routeVin || ''
   );
-  const [isSearching, setIsSearching] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [recentSearches, setRecentSearches] = useState<string[]>(() => {
-    const stored = localStorage.getItem('recentSearches');
-    return stored ? JSON.parse(stored) : [];
-  });
-
-  const howItWorksRef = useScrollReveal({ threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-  const aboutRef = useScrollReveal({ threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-  const testimonialsRef = useScrollReveal({ threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-  const handleSearch = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    const vin = extractVin(searchValue);
-    if (!vin || !isValidVin(vin)) {
-      error('Invalid VIN', 'Please enter a valid 17-character VIN');
-      return;
-    }
-
-    setIsSearching(true);
-    try {
-      navigate(`/report/${vin}`);
-      const updated = [vin, ...recentSearches.filter(value => value !== vin)].slice(0, 5);
-      setRecentSearches(updated);
-      localStorage.setItem('recentSearches', JSON.stringify(updated));
-      success('Searching...', `Looking up ${vin}`);
-    } catch {
-      error('Search failed', 'Please try again');
-    } finally {
-      setIsSearching(false);
-    }
-  };
+  const [feedback, setFeedback] = useState<{ kind: 'error' | 'status'; message: string } | null>(null);
 
   const scrollToSection = (id: string) => {
     setMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const focusSearch = () => {
     scrollToSection('check');
-    document.getElementById('vin-search')?.focus();
+    window.setTimeout(() => document.getElementById('vehicle-search')?.focus(), 0);
+  };
+
+  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const vin = searchValue.trim().toUpperCase().replace(/\s+/g, '');
+    const plate = searchValue.trim().toUpperCase().replace(/\s+/g, ' ');
+
+    if (!isValidVin(vin) && !isRegistrationPlate(plate)) {
+      setFeedback({
+        kind: 'error',
+        message: 'Enter a 17-character VIN or a number plate using letters and numbers.',
+      });
+      return;
+    }
+
+    setSearchValue(isValidVin(vin) ? vin : plate);
+    setFeedback({
+      kind: 'status',
+      message: 'This preview cannot run a vehicle lookup or take payment yet.',
+    });
+  };
+
+  const handleHeaderKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'Escape') setMenuOpen(false);
   };
 
   return (
     <div className={styles.page}>
+      <a className={styles.skipLink} href="#check">Skip to vehicle check</a>
+
       <div className={styles.poster}>
-        {/* Navigation Header */}
-        <header className={styles.header}>
+        <header className={styles.header} onKeyDown={handleHeaderKeyDown}>
           <Link to="/" className={styles.logo} aria-label="AutoArchives home">
-            <span className={styles.logoMark} aria-hidden="true">✓</span>
-            <span>Auto<span>Archives</span></span>
+            <picture>
+              <source
+                media="(max-width: 760px)"
+                srcSet="/brand/autoarchives-logo-stacked.png"
+              />
+              <img src="/brand/autoarchives-logo-wide.png" alt="AutoArchives" />
+            </picture>
           </Link>
 
           <nav className={styles.nav} aria-label="Main navigation">
             <button
               type="button"
-              className={styles.navLink}
-              onClick={() => scrollToSection('check')}
-            >
-              Check
-            </button>
-            <button
-              type="button"
-              className={styles.navLink}
-              onClick={() => scrollToSection('how-it-works')}
-            >
-              How It Works
-            </button>
-            <button
-              type="button"
-              className={styles.navLink}
+              className={`${styles.navLink} ${styles.navAbout}`}
               onClick={() => scrollToSection('about')}
             >
               About Us
             </button>
-            <Link to="/owner" className={styles.navPrimary}>
-              Owner Portal
+            <Link to="/owner" className={`${styles.navLink} ${styles.navVehicles}`}>
+              My Vehicles
             </Link>
             <button
               type="button"
-              className={styles.menuButton}
+              className={`${styles.navPrimary} ${styles.navCheck}`}
+              onClick={focusSearch}
+            >
+              Check a vehicle
+            </button>
+            <button
+              type="button"
+              className={`${styles.menuButton} ${styles.navMenu}`}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
               aria-controls="landing-menu"
@@ -112,229 +172,274 @@ export function BuyerPortal() {
 
           {menuOpen && (
             <div className={styles.menu} id="landing-menu">
-              <span className={styles.menuHeading}>Quick links</span>
-              <button type="button" onClick={() => scrollToSection('check')}>Check a vehicle</button>
-              <button type="button" onClick={() => scrollToSection('how-it-works')}>How It Works</button>
-              <button type="button" onClick={() => scrollToSection('about')}>About Us</button>
-              <button type="button" onClick={() => scrollToSection('testimonials')}>Testimonials</button>
-              <Link to="/owner" onClick={() => setMenuOpen(false)}>Owner Portal</Link>
-              <Link to="/admin" onClick={() => setMenuOpen(false)}>Administration</Link>
+              <span className={styles.menuHeading}>Explore AutoArchives</span>
+              <button type="button" onClick={() => scrollToSection('records')}>What records can show</button>
+              <button type="button" onClick={() => scrollToSection('how-it-works')}>How a check works</button>
+              <button type="button" onClick={() => scrollToSection('about')}>Our focus</button>
+              <Link to="/owner" onClick={() => setMenuOpen(false)}>Owner portal</Link>
             </div>
           )}
         </header>
 
-        {/* Section 1: Lookup Hero - Staggered Entrance */}
-        <section id="check" className={styles.hero} aria-label="Vehicle history search">
-          <div className={styles.heroContent}>
-            <p className={`${styles.eyebrow} motion-entrance-fade-up-tight`}>Botswana &amp; SADC <span>•</span> Verified Reports</p>
-            <h1 className={`${styles.title} motion-entrance-fade-up motion-stagger-1`}>
-              <span>Check Any</span>
-              <span>Vehicle&apos;s History</span>
-            </h1>
-            <p className={`${styles.subtitle} motion-entrance-fade-up motion-stagger-2`}>
-              Enter a VIN or number plate. Get a verified report in 2 minutes.
-              No account needed. <strong>P49 per check.</strong>
+        <section className={styles.hero} id="check" aria-labelledby="hero-title">
+          <img
+            className={styles.heroPhoto}
+            src="/brand/vehicle-history-hero.png"
+            alt=""
+            aria-hidden="true"
+          />
+
+          <p className={styles.heroStatus} aria-label="Service status">
+            <span aria-hidden="true" />
+            Preview · live checks not connected
+          </p>
+
+          <h1 className={styles.title} id="hero-title">
+            <span className={styles.titleFirst}>Check Any</span>
+            <span className={styles.titleVehicle}>Vehicle&apos;s</span>
+            <span className={styles.titleHistory}>History.</span>
+          </h1>
+
+          <p className={styles.subtitle}>
+            Know the story behind the vehicle. Enter a VIN or number plate to explore its available
+            history—without creating an account.
+          </p>
+
+          <div className={styles.trustBadges} aria-label="Platform principles">
+            <span><CheckIcon /> Tamper-evident records</span>
+            <span><SparkIcon /> AI-assisted summaries</span>
+            <span><PersonIcon /> No account needed</span>
+          </div>
+
+          <form
+            className={styles.searchForm}
+            onSubmit={handleSearch}
+            aria-describedby="search-disclaimer"
+          >
+            <label htmlFor="vehicle-search" className={styles.visuallyHidden}>
+              VIN or vehicle registration plate
+            </label>
+            <input
+              id="vehicle-search"
+              type="search"
+              placeholder="Enter VIN or number plate"
+              value={searchValue}
+              onChange={event => {
+                setSearchValue(event.target.value.toUpperCase());
+                setFeedback(null);
+              }}
+              autoComplete="off"
+              inputMode="text"
+              aria-invalid={feedback?.kind === 'error'}
+              aria-describedby={feedback?.kind === 'error' ? 'search-feedback' : 'search-disclaimer'}
+            />
+            <button type="submit" aria-label="Check vehicle history">
+              <ArrowRightIcon />
+            </button>
+          </form>
+
+          <p className={styles.paymentNote}>
+            P49 per check <span aria-hidden="true">·</span> One-time price, not active in preview
+          </p>
+          <p
+            className={`${styles.disclaimer}${feedback ? ` ${styles[feedback.kind]}` : ''}`}
+            id={feedback?.kind === 'error' ? 'search-feedback' : 'search-disclaimer'}
+            role={feedback?.kind === 'error' ? 'alert' : 'status'}
+            aria-live={feedback?.kind === 'error' ? 'assertive' : 'polite'}
+          >
+            {feedback?.message || 'Preview only — lookup and payment are not connected.'}
+          </p>
+
+          <nav className={styles.heroRail} aria-label="Quick links">
+            <button type="button" onClick={() => scrollToSection('records')} aria-label="Explore report records">
+              <ReportIcon />
+            </button>
+            <button type="button" onClick={() => scrollToSection('how-it-works')} aria-label="See how checks work">
+              <SearchIcon />
+            </button>
+            <button type="button" onClick={() => scrollToSection('about')} aria-label="Learn about regional focus">
+              <GlobeIcon />
+            </button>
+            <Link to="/owner" aria-label="Open the owner portal">
+              <VehicleIcon />
+            </Link>
+          </nav>
+
+          <a className={styles.scrollCue} href="#records" aria-label="Scroll to report details">
+            <span />
+          </a>
+        </section>
+      </div>
+
+      <div className={styles.content}>
+        <section className={`${styles.section} ${styles.introduction}`} id="about" aria-labelledby="intro-title">
+          <div className={styles.introHeading}>
+            <h2 className={styles.sectionTitle} id="intro-title">
+              A clearer history. A decision that stays yours.
+            </h2>
+            <button type="button" className={styles.textLink} onClick={() => scrollToSection('records')}>
+              See what a report may cover <ArrowRightIcon />
+            </button>
+          </div>
+          <div className={styles.introCopy}>
+            <p>
+              AutoArchives is building a more transparent vehicle ecosystem across Africa, starting
+              with Botswana and the wider SADC region. We bring available vehicle records into
+              clearer view so buyers can ask better questions before they decide.
             </p>
-
-            <div className={`${styles.trustBadges} motion-entrance-fade-up motion-stagger-3`} aria-label="Report features">
-              <span className="motion-entrance-fade-up-tight"><i />Immutable Ledger</span>
-              <span className="motion-entrance-fade-up-tight motion-stagger-1"><i />AI-Powered</span>
-              <span className="motion-entrance-fade-up-tight motion-stagger-2"><i />Botswana &amp; SADC</span>
-            </div>
-
-            <form onSubmit={handleSearch} className={`${styles.form} motion-entrance-fade-up motion-stagger-4`}>
-              <label htmlFor="vin-search" className={styles.visuallyHidden}>
-                VIN or number plate
-              </label>
-              <Input
-                id="vin-search"
-                type="search"
-                placeholder="Enter VIN (e.g. WBAXXXXXXXXXXXXXX) or Number Plate"
-                value={searchValue}
-                onChange={event => setSearchValue(event.target.value.toUpperCase().replace(/\s+/g, ''))}
-                autoComplete="off"
-                inputMode="text"
-                aria-label="VIN or number plate"
-              />
-              <Button
-                type="submit"
-                size="lg"
-                loading={isSearching}
-                className={styles.searchButton}
-              >
-                Check Vehicle · P49
-              </Button>
-            </form>
-
-            <p className={`${styles.priceNote} motion-entrance-fade-up motion-stagger-5`}>
-              Secure payment via Orange Money, MyZaka, or Card. No subscription.
-            </p>
-
-            {recentSearches.length > 0 && (
-              <div className={`${styles.recentSearches} motion-entrance-fade-up motion-stagger-6`}>
-                <span>Recent</span>
-                {recentSearches.map((vin, index) => (
-                  <button
-                    key={vin}
-                    type="button"
-                    onClick={() => setSearchValue(vin)}
-                    className={`${styles.recentItem} motion-entrance-fade-up-tight`}
-                    style={{ animationDelay: `${(index + 1) * 40}ms` }}
-                    aria-label={`Enter ${vin}`}
-                  >
-                    {vin}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* Section 2: How It Works - Scroll Reveal */}
-        <section
-          id="how-it-works"
-          ref={howItWorksRef.ref}
-          className={`${styles.section} motion-reveal-up motion-stagger-children`}
-          aria-label="How it works"
-        >
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionEyebrow}>Simple 3-Step Process</p>
-            <h2 className={styles.sectionTitle}>How It Works</h2>
-            <p className={styles.sectionSubtitle}>
-              Frictionless and fast verification built for Botswana and the SADC region.
+            <p>
+              A history report is one useful source of context—not a substitute for an inspection,
+              official checks, or your own judgement.
             </p>
           </div>
+        </section>
 
-          <div className={styles.stepsGrid}>
-            <div className={`${styles.stepCard} motion-card-lift`}>
-              <div className={styles.stepNumber}>01</div>
-              <h3 className={styles.stepTitle}>Enter VIN or Plate</h3>
-              <p className={styles.stepDesc}>
-                Provide any 17-character VIN or Botswana registration plate to start the verification lookup instantly.
-              </p>
+        <section className={`${styles.section} ${styles.records}`} id="records" aria-labelledby="records-title">
+          <div className={styles.sectionIntro}>
+            <h2 className={styles.sectionTitle} id="records-title">What a vehicle history may help you examine.</h2>
+            <p>
+              Available records vary by vehicle and contributing source. These are areas a report
+              may cover—not a promise that every record will be present.
+            </p>
+          </div>
+          <ul className={styles.expertiseGrid}>
+            <li>
+              <h3>Odometer readings</h3>
+              <p>Compare dated mileage entries where records are available.</p>
+            </li>
+            <li>
+              <h3>Reported accidents</h3>
+              <p>Review recorded incidents and the evidence attached to them.</p>
+            </li>
+            <li>
+              <h3>Ownership changes</h3>
+              <p>Understand recorded changes without exposing previous owners&apos; personal details.</p>
+            </li>
+            <li>
+              <h3>Import and service events</h3>
+              <p>Look for contributed entries that add context to a vehicle&apos;s journey.</p>
+            </li>
+          </ul>
+          <div className={styles.expertiseCallout}>
+            <div>
+              <h3>Start with the vehicle, not a guess.</h3>
+              <p>Use its VIN or number plate to begin a check when live lookup becomes available.</p>
             </div>
-
-            <div className={`${styles.stepCard} motion-card-lift`}>
-              <div className={styles.stepNumber}>02</div>
-              <h3 className={styles.stepTitle}>Pay P49 Securely</h3>
-              <p className={styles.stepDesc}>
-                Pay once using Orange Money, MyZaka, or Card. No monthly subscriptions or hidden creation fees.
-              </p>
-            </div>
-
-            <div className={`${styles.stepCard} motion-card-lift`}>
-              <div className={styles.stepNumber}>03</div>
-              <h3 className={styles.stepTitle}>Get Verified Report</h3>
-              <p className={styles.stepDesc}>
-                Receive a 1-page tamper-evident report covering mileage curves, accident logs, ownership history, and AI fraud risk analysis.
-              </p>
-            </div>
+            <button type="button" className={styles.outlineLink} onClick={focusSearch}>
+              Check a vehicle <ArrowRightIcon />
+            </button>
           </div>
         </section>
 
-        {/* Section 3: About Us - Scroll Reveal */}
-        <section
-          id="about"
-          ref={aboutRef.ref}
-          className={`${styles.section} motion-reveal-up motion-stagger-children`}
-          aria-label="About AutoArchives"
-        >
-          <div className={styles.aboutGrid}>
-            <div className={`${styles.aboutContent} motion-card-lift`}>
-              <p className={styles.sectionEyebrow}>Our Mission</p>
-              <h2 className={styles.sectionTitle}>Building Trust Across Botswana &amp; SADC</h2>
-              <p className={styles.aboutText}>
-                AutoArchives was created to eliminate automotive fraud, odometer tampering, and information asymmetry across Botswana and the SADC region. Western platforms ignore local imported vehicles and regional registries. AutoArchives bridges this blind spot through an immutable append-only ledger and intelligent cross-referencing.
-              </p>
-
-              <div className={styles.complianceBox}>
-                <div className={styles.complianceBadge}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  </svg>
-                  <span>Botswana Data Protection Act (Act No. 18 of 2024) Compliant</span>
-                </div>
-                <p className={styles.complianceText}>
-                  We prioritize user privacy by strictly keeping personal identifiers off the ledger. All records utilize cryptographic hashes and pseudonymous references, adhering to minimization and lawful data practices.
-                </p>
-              </div>
-            </div>
-
-            <div className={`${styles.missionCard} motion-card-lift`}>
-              <h3 className={styles.missionMotto}>&ldquo;It&apos;s Not About You, It&apos;s About The Other Person&rdquo;</h3>
-              <p className={styles.missionDesc}>
-                Every report generated serves to protect honest vehicle buyers and sellers, fostering safety, integrity, and transparency in our automotive community.
-              </p>
-              <div className={styles.missionPillars}>
-                <div><strong>Integrity</strong><span>100% Hash-Chain Audit</span></div>
-                <div><strong>Safety</strong><span>AI Anomaly Detection</span></div>
-                <div><strong>Privacy</strong><span>Anonymized Identifiers</span></div>
-              </div>
-            </div>
+        <section className={`${styles.section} ${styles.questions}`} aria-labelledby="questions-title">
+          <div className={styles.sectionIntro}>
+            <h2 className={styles.sectionTitle} id="questions-title">Good questions begin with the evidence.</h2>
+            <p>
+              A report is there to support your next question. It cannot confirm what was never
+              recorded or replace a qualified inspection.
+            </p>
+          </div>
+          <div className={styles.questionGrid}>
+            <article>
+              <h3>Do the dated readings make sense together?</h3>
+              <p>Check the timeline, then ask for supporting service or inspection documents.</p>
+            </article>
+            <article>
+              <h3>What details and evidence are available?</h3>
+              <p>Ask what was affected and arrange an independent inspection if needed.</p>
+            </article>
+            <article>
+              <h3>What can&apos;t this history tell me?</h3>
+              <p>A gap is a reason to investigate further, not proof for or against a claim.</p>
+            </article>
           </div>
         </section>
 
-        {/* Section 4: Testimonials - Scroll Reveal */}
-        <section
-          id="testimonials"
-          ref={testimonialsRef.ref}
-          className={`${styles.section} motion-reveal-up motion-stagger-children`}
-          aria-label="Testimonials"
-        >
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionEyebrow}>Verified Community Stories</p>
-            <h2 className={styles.sectionTitle}>Trusted by Buyers &amp; Sellers</h2>
+        <section className={`${styles.section} ${styles.principle}`} aria-labelledby="principle-title">
+          <div className={styles.principleStatement}>
+            <h2 className={styles.sectionTitle} id="principle-title">
+              “It&apos;s not about you. It&apos;s about the other person.”
+            </h2>
+            <p>Trust is built by showing what is known, being clear about what is missing, and leaving people in control.</p>
           </div>
-
-          <div className={styles.testimonialsGrid}>
-            <div className={`${styles.testimonialCard} motion-card-lift`}>
-              <div className={styles.quoteMark}>&ldquo;</div>
-              <p className={styles.quoteText}>
-                The report flagged a 40,000 km odometer rollback on an imported sedan before I made a deposit in Gaborone. Saved me over P25,000 in potential repairs and heartaches.
-              </p>
-              <div className={styles.quoteAuthor}>
-                <strong>Kagiso M.</strong>
-                <span>Private Buyer · Gaborone</span>
-              </div>
-            </div>
-
-            <div className={`${styles.testimonialCard} motion-card-lift`}>
-              <div className={styles.quoteMark}>&ldquo;</div>
-              <p className={styles.quoteText}>
-                Showing an AutoArchives verified history report allowed me to sell my SUV for top market value within two days. Buyers appreciated the full transparency.
-              </p>
-              <div className={styles.quoteAuthor}>
-                <strong>Tshepo K.</strong>
-                <span>Vehicle Owner · Francistown</span>
-              </div>
-            </div>
-
-            <div className={`${styles.testimonialCard} motion-card-lift`}>
-              <div className={styles.quoteMark}>&ldquo;</div>
-              <p className={styles.quoteText}>
-                Having verified mileage logs from local service centers gives our dealership a clear competitive edge. Highly recommended for any serious seller.
-              </p>
-              <div className={styles.quoteAuthor}>
-                <strong>Naledi S.</strong>
-                <span>Fleet Owner · Maun</span>
-              </div>
-            </div>
+          <div className={styles.principles}>
+            <p><CheckIcon /> Clear sources and available evidence</p>
+            <p><CheckIcon /> Personal details treated with care</p>
+            <p><CheckIcon /> The final decision stays with you</p>
           </div>
         </section>
 
-        {/* Section 5: Footer */}
-        <footer className={styles.footer} aria-label="Page footer">
-          <button type="button" className={styles.playButton} onClick={focusSearch} aria-label="Start a vehicle check">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h5m-5 5 5-5m5 5-5-5"/></svg>
-          </button>
-          <div className={`${styles.footerStats} motion-stagger-children`}>
-            <div className="motion-count-up" data-count="1"><span>Built by</span><strong>AutoArchives Botswana</strong></div>
-            <div className="motion-count-up" data-count="49"><span>Price</span><strong>P49 per check</strong></div>
-            <div className="motion-count-up" data-count="2"><span>Delivery</span><strong>Report in 2 minutes</strong></div>
+        <section className={`${styles.section} ${styles.process}`} id="how-it-works" aria-labelledby="process-title">
+          <div className={styles.sectionIntro}>
+            <h2 className={styles.sectionTitle} id="process-title">From first question to informed decision.</h2>
+            <p>
+              This is the intended check journey. Vehicle lookup and payment are not connected in
+              this preview, so no search or charge will be made here.
+            </p>
           </div>
-          <button type="button" className={styles.nextButton} onClick={focusSearch} aria-label="Start a vehicle check">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
-          </button>
+          <ol className={styles.steps}>
+            <li>
+              <span>01</span>
+              <h3>Identify</h3>
+              <p>Enter the VIN or plate shown on the vehicle and its documents.</p>
+            </li>
+            <li>
+              <span>02</span>
+              <h3>Review</h3>
+              <p>Read the available records, their sources, and any gaps in the history.</p>
+            </li>
+            <li>
+              <span>03</span>
+              <h3>Verify</h3>
+              <p>Ask follow-up questions and pair the report with physical checks.</p>
+            </li>
+            <li>
+              <span>04</span>
+              <h3>Decide</h3>
+              <p>Use the context to make your own informed choice.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section className={`${styles.section} ${styles.sources}`} aria-labelledby="sources-title">
+          <div className={styles.sectionIntro}>
+            <h2 className={styles.sectionTitle} id="sources-title">A vehicle&apos;s story comes from its records.</h2>
+            <p>
+              Different records may come from different contributors. The categories below describe
+              potential sources, not confirmed partners or currently connected services.
+            </p>
+          </div>
+          <ul className={styles.sourceList}>
+            <li>Owner-provided documents</li>
+            <li>Service and inspection entries</li>
+            <li>Insurer or incident records</li>
+            <li>Import and registration history</li>
+          </ul>
+          <p className={styles.recordCaveat}>
+            Coverage depends on what is lawfully contributed and available for a particular vehicle.
+            No report can guarantee a complete history.
+          </p>
+        </section>
+
+        <section className={`${styles.section} ${styles.finalCta}`} aria-labelledby="final-cta-title">
+          <div>
+            <h2 className={styles.sectionTitle} id="final-cta-title">Before you decide, ask what the records say.</h2>
+            <p>Start with a VIN or plate when live checks are available.</p>
+          </div>
+          <div className={styles.finalActions}>
+            <button type="button" className={styles.outlineLink} onClick={focusSearch}>
+              Check a vehicle <ArrowRightIcon />
+            </button>
+            <Link to="/owner" className={styles.textLink}>
+              I own a vehicle <ArrowRightIcon />
+            </Link>
+          </div>
+        </section>
+
+        <footer className={styles.footer}>
+          <Link to="/" className={styles.footerBrand}>AutoArchives</Link>
+          <p>It&apos;s not about you. It&apos;s about the other person.</p>
+          <button type="button" onClick={focusSearch}>Check a vehicle</button>
         </footer>
       </div>
     </div>
